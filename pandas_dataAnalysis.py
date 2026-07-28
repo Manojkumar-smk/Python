@@ -27,4 +27,8 @@ sns.boxplot(x=insurance_charges.age)
 plt.savefig('age_boxplot.png', bbox_inches='tight') 
 print("Plot saved as age_boxplot.png")
 
-
+import plotly.express as px
+fig = px.scatter(data_frame=insurance_charges, x='age', y='charges',
+                 color='sex', size='bmi', hover_data=['smoker'])
+fig.write_html('age_charges_scatter.html')
+print("Plot saved as age_charges_scatter.html")
