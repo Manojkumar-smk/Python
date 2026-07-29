@@ -1,10 +1,46 @@
 import pandas as pd
 
-# data = pd.read_csv(filepath_or_buffer='data.txt')
+order_Details = pd.read_csv(filepath_or_buffer='data.txt')
 # print(data.head())
 
-order_Details = pd.read_table(filepath_or_buffer='data.txt', sep= ",")
+# order_Details = pd.read_table(filepath_or_buffer='data.txt', sep= ",")
 
 # print(order_Details.head())
 
 ###perform initial analysis on the data
+
+#Function - ()
+#Attributes - (dataframe) - Instance of the class pandas.DataFrame
+
+shape = order_Details.shape
+# print(shape) #Attributes - (tuple) - Returns a tuple representing the dimensionality of the DataFrame.
+
+### Terminology Alert
+
+# * Rows - Observations/Records
+# * Columns - Features/Variables/Parameters
+
+isnull = order_Details.isnull().sum() #Attributes - (Series) - Returns the number of missing values in each column.
+# print(isnull)                         #chain of functions - call multiple functions in a single line of code
+
+describe = order_Details.describe(include='all') #Function - () - Generates descriptive statistics that summarize the central tendency, dispersion and shape of a dataset’s distribution, excluding NaN values.
+# print(describe)
+
+dtypes = order_Details.dtypes #Attributes - (Series) - Returns the dtypes in the DataFrame.
+# print(dtypes)
+
+## 1.2 Find out the items sold in the restaurant
+# order_Details.nunique() #Function - () - Returns the number of unique values in each column.
+items_sold = order_Details['item_name'].unique() #Function - () - Returns the unique values in the specified column.
+# print(items_sold)
+
+##1.3 find out top 5 items sold in the restaurant
+top_5_items = order_Details['item_name'].value_counts().head(5) #Function - () - Returns a Series containing counts of unique values. 
+# The resulting object will be in descending order so that the first element is the most frequently-occurring element. Excludes NA values by default.
+# print(top_5_items)
+
+# top_5_items_by_quantity = order_Details.groupby('item_name')['quantity'].sum().sort_values(ascending=False).head(5) #Function - () - Groups the DataFrame using a mapper or by a Series of columns. Returns a DataFrameGroupBy object.
+# print(top_5_items_by_quantity)
+
+
+
