@@ -1,4 +1,12 @@
 import pandas as pd
+from pandas._libs.lib import to_object_array_tuples
+
+# 1. Business Understanding
+# 2. Data Understanding
+# 3. Data Preparation - Cleaning, Transformation, Feature Engineering
+# 4. Data Modeling
+# 5. Evaluation
+# 6. Deployment
 
 order_Details = pd.read_csv(filepath_or_buffer='data.txt')
 # print(data.head())
@@ -7,7 +15,7 @@ order_Details = pd.read_csv(filepath_or_buffer='data.txt')
 
 # print(order_Details.head())
 
-###perform initial analysis on the data
+### 1. perform initial analysis on the data
 
 #Function - ()
 #Attributes - (dataframe) - Instance of the class pandas.DataFrame
@@ -41,6 +49,22 @@ top_5_items = order_Details['item_name'].value_counts().head(5) #Function - () -
 
 # top_5_items_by_quantity = order_Details.groupby('item_name')['quantity'].sum().sort_values(ascending=False).head(5) #Function - () - Groups the DataFrame using a mapper or by a Series of columns. Returns a DataFrameGroupBy object.
 # print(top_5_items_by_quantity)
+
+### 2. Data Cleaning
+order_Details['item_price'] = order_Details['item_price'].str.replace(pat='$', repl='').astype(float) #Function - () - Converts the data type of the specified column to float.
+
+# print(order_Details.head())
+# print(order_Details.dtypes)
+# print(order_Details.describe(include='all'))
+
+total_sales = order_Details['item_price'].sum() #Function - () - Returns the sum of the values for the requested axis.
+print(total_sales)
+
+# top_5_sales = order_Details.groupby('item_name')['item_price'].sum().sort_values(ascending=False).head(2)
+# print(top_5_sales)
+# print(top_5_sales.sum())
+
+
 
 
 
