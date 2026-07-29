@@ -102,7 +102,46 @@ red_Cards_team = filtered_euro_data[filtered_euro_data["Red Cards"] == 1]
 yellow_card_teams = filtered_euro_data[filtered_euro_data["Yellow Cards"] >= 8]
 # print(yellow_card_teams)
 
+# 5. How to deal with missing values
 
+employee_data = pd.read_csv("employee_data.csv")
+# print(employee_data)
 
+# 1. Remove Duplicate Records
+employee_data.drop_duplicates(inplace=True) #inplace - the complete operations will impact original dataset
+# print(employee_data)
 
+# 2. Find out Null Entries
+# print(employee_data.isnull().sum())
+# print("Remove Null Entries")
+# print(employee_data.dropna(inplace=True))
+# print(employee_data.shape)
 
+# 3. Record in a Document
+# Client gave totally 7 observations out of which 3 entries are removed because dont have complete information
+
+# 4. Get Approval
+# send this to client and get the approval to proceed for Model Building or Model Training
+# print(employee_data.isnull().sum())
+
+## Level 2 of Data Cleaning
+
+employee_added_details = pd.read_csv("employee_Data_s2.csv")
+# print(employee_added_details.drop_duplicates(inplace=True))
+# print(employee_added_details.isna().sum())
+# print(employee_added_details[employee_added_details["Department"] == "Engineering"])
+
+#1. Impute the relevant values in the salary column whnever it is NaN, based on Department Filtering
+
+print(employee_added_details.drop_duplicates(inplace=True))
+Nan_eng_Emp = employee_added_details[(employee_added_details["Department"] == "Engineering") & (employee_added_details["Salary"].isna())]
+
+eng_employees = employee_added_details[(employee_added_details["Department"] == "Engineering")]
+avg_salary_eng = eng_employees["Salary"].mean()
+
+# 3. FIX: Target and update the missing values directly in the original DataFrame
+# This finds rows where Dept is Engineering AND Salary is NaN, then targets the 'Salary' column
+is_missing_eng_salary = (employee_added_details["Department"] == "Engineering") & (employee_added_details["Salary"].isna())
+employee_added_details.loc[is_missing_eng_salary, "Salary"] = avg_salary_eng
+
+print(employee_added_details[(employee_added_details["Department"] == "Engineering")])
