@@ -58,11 +58,49 @@ order_Details['item_price'] = order_Details['item_price'].str.replace(pat='$', r
 # print(order_Details.describe(include='all'))
 
 total_sales = order_Details['item_price'].sum() #Function - () - Returns the sum of the values for the requested axis.
-print(total_sales)
+# print(total_sales)
 
 # top_5_sales = order_Details.groupby('item_name')['item_price'].sum().sort_values(ascending=False).head(2)
 # print(top_5_sales)
 # print(top_5_sales.sum())
+
+### 3. Pandas Data Structure
+
+# 1. Series - 1D labeled array capable of holding any data type (integers, strings, floating point numbers, Python objects, etc.). The axis labels are collectively referred to as the index.
+# 2. Dataframe - 2D Rows and Columns
+
+series = pd.Series(data=(1,2,3.5,30.00))
+# print(series)
+
+student_marks = { "Names": ["John", "Alice", "Bob"],
+                 "Math": [90, 80, 70],
+                 "Science": [85, 75, 65],
+                 "English": [80, 70, 60] } 
+df = pd.DataFrame(data=student_marks)
+# print(df)
+
+## Filtering & Selecting & Sorting
+
+import pandas as pd
+
+euro_2012_data = pd.read_csv("Euro_2012_stats_TEAM.csv")
+
+# 1. Filter the columns
+filtered_euro_data = euro_2012_data[["Team", "Goals", "Yellow Cards", "Red Cards"]]
+# print(type(filtered_euro_data))
+
+# 2. FIX: Assign the sorted result back to a variable (or use inplace=True)
+# sorted_euro_data = filtered_euro_data.sort_values(by="Yellow Cards", ascending=False).head()
+
+# print(sorted_euro_data)
+
+#list the teams got redcards
+red_Cards_team = filtered_euro_data[filtered_euro_data["Red Cards"] == 1]
+# print(red_Cards_team)
+
+#list the teams more than 8 cards
+yellow_card_teams = filtered_euro_data[filtered_euro_data["Yellow Cards"] >= 8]
+# print(yellow_card_teams)
 
 
 
